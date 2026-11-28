@@ -31,17 +31,17 @@ Function QuoteArg(s)
     For i = 1 To Len(s)
         ch = Mid(s, i, 1)
 
-        If ch = "\\" Then
+        If ch = "\" Then
             slashes = slashes + 1
         ElseIf ch = """" Then
-            result = result & String(slashes * 2 + 1, "\\") & """"
+            result = result & String(slashes * 2 + 1, "\") & """"
             slashes = 0
         Else
-            result = result & String(slashes, "\\") & ch
+            result = result & String(slashes, "\") & ch
             slashes = 0
         End If
     Next
 
-    result = result & String(slashes * 2, "\\") & """"
+    result = result & String(slashes * 2, "\") & """"
     QuoteArg = result
 End Function
