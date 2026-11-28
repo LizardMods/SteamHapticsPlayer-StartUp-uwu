@@ -157,6 +157,8 @@ The VBS filename is up to you. Each game's launch options should point to its ow
 
 ### Notes and troubleshooting
 
+Controller connection: The Steam Controller must be connected for the startup sound to play. Wired USB generally provides the best audio quality. When using the wireless puck, audio quality may vary due to packet loss, so you may notice popping or reduced sound quality.
+
 - If the game does not start, check that `%command%` is present after the quoted VBS path.
 - Check that the VBS path is correct and enclosed in quotation marks.
 - Check that the sound filename matches the file in the `sounds` folder.
