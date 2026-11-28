@@ -85,7 +85,7 @@ Usage: steam-haptics-singer.exe <file path>
 
 ## Automatic Game Startup Sounds (Windows / Steam)
 
-You can optionally play a sound through the Steam Controller's haptic motors whenever a specific Steam game starts. This uses a small Windows Script Host (VBScript) launcher and Steam's built-in launch options. It does **not** require Millennium, a Steam plugin, or changes to the game itself.
+You can optionally play a sound through the Steam Controller's haptic motors whenever a specific Steam game starts. This uses a small Windows Script Host (VBScript) launcher and Steam's built-in launch options.
 
 This is an optional Windows-only setup. The normal command-line usage above continues to work as before.
 
@@ -99,7 +99,7 @@ For a game with startup audio enabled, Steam runs the VBS launcher instead of di
 
 The game remains associated with its normal Steam library entry. You configure only the games for which you want a startup sound.
 
-**Important:** `%command%` is a built-in Steam launch-options placeholder. It is not provided by Millennium or the Global Launch Options plugin. Leave the Global Launch Options feature disabled or clear its global command if you do not otherwise use it; it is not needed for this setup.
+**Important:** `%command%` is a built-in Steam launch-options placeholder.
 
 ### Setup
 
@@ -123,7 +123,7 @@ The game remains associated with its normal Steam library entry. You configure o
 7. Under **General → Launch Options**, enter the full path to your VBS file, followed by a space and `%command%`. Keep the path in quotation marks. For example:
 
    ```text
-   "D:\\uwu_engine\\VBS\\ExampleGame.vbs" %command%
+   "D:\uwu_engine\VBS\ExampleGame.vbs" %command%
    ```
 
 8. Close Properties and launch the game normally from Steam.
@@ -137,20 +137,20 @@ You do not need a separate program for each game. Make a copy of `ExampleGame.vb
 For example, if your project contains `sounds\portal.mp3`, change the line to:
 
 ```vbscript
-sound = projectPath & "\\sounds\\portal.mp3"
+sound = projectPath & "\sounds\portal.mp3"
 ```
 
 Then set that game's Steam Launch Options to the path of its new VBS file, followed by `%command%`.
 
 ### Example Steam launch options
 
-If your project is installed at `D:\\uwu_engine`, these are examples:
+If your project is installed at `D:\uwu_engine`, these are examples:
 
 | Game | Launch options |
 | --- | --- |
-| Example game | `"D:\\uwu_engine\\VBS\\ExampleGame.vbs" %command%` |
-| Portal | `"D:\\uwu_engine\\VBS\\Portal.vbs" %command%` |
-| GTA V Enhanced | `"D:\\uwu_engine\\VBS\\GTA5_Enhanced.vbs" %command%` |
+| Example game | `"D:\uwu_engine\VBS\ExampleGame.vbs" %command%` |
+| Portal | `"D:\uwu_engine\VBS\Portal.vbs" %command%` |
+| GTA V Enhanced | `"D:\uwu_engine\VBS\GTA5_Enhanced.vbs" %command%` |
 
 The VBS filename is up to you. Each game's launch options should point to its own VBS file.
 
