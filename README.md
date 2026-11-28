@@ -24,6 +24,7 @@ I also made [Steam Controller Battery Monitor](https://github.com/Pixel1011/Stea
   - [Setup](#setup)
   - [Add sounds for other games](#add-sounds-for-other-games)
   - [Example Steam launch options](#example-steam-launch-options)
+  - [Notes and troubleshooting](#notes-and-troubleshooting)
 - [Compiling](#compiling)
 - [Changelog](#changelog)
 
@@ -91,7 +92,7 @@ This is an optional Windows-only setup. The normal command-line usage above cont
 
 ### How it works
 
-For a game with startup audio enabled, Steam runs the VBS launcher instead of directly running the game's command. Steam replaces `%command%` with the game's normal launch command and passes that command to the script. The script:
+For a game with startup audio enabled, Steam uses the VBS launcher to run the game's original launch command. Steam replaces `%command%` with the game's normal launch command and passes that command to the script. The script:
 
 1. Plays the selected audio file with `steam-haptics-player.exe`.
 2. Waits for the audio playback process to finish.
