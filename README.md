@@ -10,11 +10,27 @@ No need to donate, though is greatly appreciated!
 
 I also made [Steam Controller Battery Monitor](https://github.com/Pixel1011/Steam-Controller-Battery-Monitor), since there currently isn't a convenient way to view the controller's exact battery percentage.
 
+## Contents
+
+- [Download](#download)
+- [Usage](#usage)
+  - [Windows](#on-windows)
+  - [Linux](#on-linux)
+  - [Command-line usage](#usage-from-command-prompt)
+  - [Tips](#tips)
+  - [Troubleshooting](#troubleshooting)
+- [Automatic Game Startup Sounds (Windows / Steam)](#automatic-game-startup-sounds-windows--steam)
+  - [How it works](#how-it-works)
+  - [Setup](#setup)
+  - [Add sounds for other games](#add-sounds-for-other-games)
+  - [Example Steam launch options](#example-steam-launch-options)
+- [Compiling](#compiling)
+- [Changelog](#changelog)
+
 ## Download
 [**Download the latest build here!**](https://github.com/Pixel1011/SteamHapticsPlayer/releases/latest)
- 
-## Usage
 
+## Usage
 
 **Supported device:** Steam Controller (2026). Other controllers are unsupported.
 
@@ -28,7 +44,7 @@ I also made [Steam Controller Battery Monitor](https://github.com/Pixel1011/Stea
 #### On Windows
 1. Open Powershell in the file directory where you have extracted the executable
 2. (skip if already installed) Install FFmpeg with `winget install ffmpeg`
-3. Run the program with `.\steam-haptics-player.exe [AUDIO_FILE]`
+3. Run the program with `.\\steam-haptics-player.exe [AUDIO_FILE]`
 4. Profit!
 
 OR
@@ -49,13 +65,15 @@ OR
 
 
 ### Usage from command prompt:
-	Usage: steam-haptics-singer.exe <file path>
+```text
+Usage: steam-haptics-singer.exe <file path>
+```
 
 ### Tips
-  - Try pressing the controller (while upright) down into a solid object, it will make the sound **much** louder
+- Try pressing the controller (while upright) down into a solid object, it will make the sound **much** louder
 
 ### Troubleshooting
-- **ffmpeg not found**  
+- **ffmpeg not found**
   - Install `ffmpeg` and ensure it is on your `PATH` (`winget install ffmpeg` on Windows).
 - **if anything else fails:**
   - Try restart the program and controller, use another audio file to test,
@@ -63,6 +81,89 @@ OR
   - No controller found on linux
     - Try running with sudo, if that works, you may need an appropriate udev rule for /dev/hidraw* devices
 
+---
+
+## Automatic Game Startup Sounds (Windows / Steam)
+
+You can optionally play a sound through the Steam Controller's haptic motors whenever a specific Steam game starts. This uses a small Windows Script Host (VBScript) launcher and Steam's built-in launch options. It does **not** require Millennium, a Steam plugin, or changes to the game itself.
+
+This is an optional Windows-only setup. The normal command-line usage above continues to work as before.
+
+### How it works
+
+For a game with startup audio enabled, Steam runs the VBS launcher instead of directly running the game's command. Steam replaces `%command%` with the game's normal launch command and passes that command to the script. The script:
+
+1. Plays the selected audio file with `steam-haptics-player.exe`.
+2. Waits for the audio playback process to finish.
+3. Starts the original game command that Steam supplied.
+
+The game remains associated with its normal Steam library entry. You configure only the games for which you want a startup sound.
+
+**Important:** `%command%` is a built-in Steam launch-options placeholder. It is not provided by Millennium or the Global Launch Options plugin. Leave the Global Launch Options feature disabled or clear its global command if you do not otherwise use it; it is not needed for this setup.
+
+### Setup
+
+1. Download or build Steam Haptics Player and make sure it works normally first.
+2. On Windows, install FFmpeg and ensure it is available on your `PATH`.
+3. Keep the executable, your `sounds` folder, and the `VBS` folder together in one project folder. For example:
+
+   ```text
+   uwu_engine/
+   ├── steam-haptics-player.exe
+   ├── sounds/
+   │   ├── startup-sound.mp3
+   │   └── another-sound.mp3
+   └── VBS/
+       └── ExampleGame.vbs
+   ```
+
+4. Copy [VBS/ExampleGame.vbs](VBS/ExampleGame.vbs) into your project's `VBS` folder if it is not already there.
+5. Open the VBS file in a text editor. Change the `sound` line so it points to the audio file you want to play. The example uses `sounds\startup-sound.mp3`.
+6. In Steam, right-click the game and choose **Properties**.
+7. Under **General → Launch Options**, enter the full path to your VBS file, followed by a space and `%command%`. Keep the path in quotation marks. For example:
+
+   ```text
+   "D:\\uwu_engine\\VBS\\ExampleGame.vbs" %command%
+   ```
+
+8. Close Properties and launch the game normally from Steam.
+
+Use the actual folder path on your computer; the example path above is only a sample. The VBS launcher finds `steam-haptics-player.exe` and the `sounds` folder relative to its own location, so keep the `VBS` folder inside the same project folder as the executable and `sounds` folder.
+
+### Add sounds for other games
+
+You do not need a separate program for each game. Make a copy of `ExampleGame.vbs` for each game you want to customize, then change only the sound filename in that copy.
+
+For example, if your project contains `sounds\portal.mp3`, change the line to:
+
+```vbscript
+sound = projectPath & "\\sounds\\portal.mp3"
+```
+
+Then set that game's Steam Launch Options to the path of its new VBS file, followed by `%command%`.
+
+### Example Steam launch options
+
+If your project is installed at `D:\\uwu_engine`, these are examples:
+
+| Game | Launch options |
+| --- | --- |
+| Example game | `"D:\\uwu_engine\\VBS\\ExampleGame.vbs" %command%` |
+| Portal | `"D:\\uwu_engine\\VBS\\Portal.vbs" %command%` |
+| GTA V Enhanced | `"D:\\uwu_engine\\VBS\\GTA5_Enhanced.vbs" %command%` |
+
+The VBS filename is up to you. Each game's launch options should point to its own VBS file.
+
+### Notes and troubleshooting
+
+- If the game does not start, check that `%command%` is present after the quoted VBS path.
+- Check that the VBS path is correct and enclosed in quotation marks.
+- Check that the sound filename matches the file in the `sounds` folder.
+- Test the audio player directly first if no sound plays.
+- This guide assumes the executable is named `steam-haptics-player.exe` and is in the project folder one level above `VBS`.
+- This startup integration uses Windows Script Host and Steam launch options. It is not intended for Linux or SteamOS.
+
+---
 
 ## Compiling
 **Build (Linux / WSL)**
@@ -77,13 +178,14 @@ make
 ```bash
 pacman -Syu
 
-pacman -S mingw-w64-ucrt-x86_64-gcc \
-          mingw-w64-ucrt-x86_64-hidapi \
-          mingw-w64-ucrt-x86_64-make \
+pacman -S mingw-w64-ucrt-x86_64-gcc \\
+          mingw-w64-ucrt-x86_64-hidapi \\
+          mingw-w64-ucrt-x86_64-make \\
           mingw-w64-ucrt-x86_64-pkgconf
 
 make
 ```
+
 ## Changelog
 [v1.4.1]
 Fix for windows to actually show µ symbol instead of mojibake
